@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCALE SORCERY — Wizard Dilation Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffd700;--gold2:#ffaa00;--crimson:#ff2244;--emerald:#00ff88;--sapphire:#00cfff;--violet:#cc44ff;--rose:#ff66cc;--amber:#ff8800;--bg:#07040f;--bg2:#0e0820;--bg3:#130c2a;--panel:rgba(20,10,45,0.92);--border:rgba(180,100,255,0.25);--text:#e8d8ff;--muted:#9978cc;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Crimson Pro',serif;font-size:18px;min-height:100vh;overflow-x:hidden;}
+.cosmic-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 15% 20%,rgba(120,0,255,0.18) 0%,transparent 60%),radial-gradient(ellipse 60% 80% at 85% 80%,rgba(0,180,255,0.14) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,50,100,0.07) 0%,transparent 70%),var(--bg);}
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(1px 1px at 10% 15%,rgba(255,255,255,.8) 0%,transparent 100%),radial-gradient(1px 1px at 25% 60%,rgba(200,150,255,.7) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 40% 30%,rgba(255,255,255,.6) 0%,transparent 100%),radial-gradient(1px 1px at 55% 80%,rgba(150,200,255,.8) 0%,transparent 100%),radial-gradient(1px 1px at 70% 10%,rgba(255,255,255,.7) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 80% 50%,rgba(255,200,100,.6) 0%,transparent 100%),radial-gradient(1px 1px at 90% 70%,rgba(255,100,200,.7) 0%,transparent 100%),radial-gradient(1px 1px at 15% 85%,rgba(255,255,255,.5) 0%,transparent 100%),radial-gradient(1px 1px at 60% 45%,rgba(200,255,200,.6) 0%,transparent 100%),radial-gradient(2px 2px at 35% 95%,rgba(255,220,100,.5) 0%,transparent 100%),radial-gradient(1px 1px at 92% 25%,rgba(200,150,255,.8) 0%,transparent 100%),radial-gradient(1px 1px at 5% 50%,rgba(255,255,255,.6) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 48% 12%,rgba(150,255,255,.7) 0%,transparent 100%),radial-gradient(1px 1px at 73% 88%,rgba(255,150,200,.6) 0%,transparent 100%);}
+.rune{position:fixed;pointer-events:none;z-index:0;font-size:2rem;opacity:.06;animation:runeFloat linear infinite;color:var(--violet);}
+@keyframes runeFloat{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:.08}90%{opacity:.06}100%{transform:translateY(-120px) rotate(360deg);opacity:0}}
+#screen-title,#screen-game{position:relative;z-index:1;}
+#screen-title{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;}
+.title-emblem{font-size:6rem;margin-bottom:.5rem;filter:drop-shadow(0 0 30px rgba(200,100,255,.8));animation:emblemPulse 3s ease-in-out infinite;}
+@keyframes emblemPulse{0%,100%{transform:scale(1) rotate(-3deg);filter:drop-shadow(0 0 30px rgba(200,100,255,.8))}50%{transform:scale(1.08) rotate(3deg);filter:drop-shadow(0 0 60px rgba(255,200,100,.9))}}
+.title-main{font-family:'Cinzel Decorative',serif;font-size:clamp(2rem,6vw,4.5rem);font-weight:900;background:linear-gradient(135deg,var(--gold) 0%,var(--rose) 35%,var(--violet) 65%,var(--sapphire) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;margin-bottom:.3rem;filter:drop-shadow(0 0 20px rgba(200,100,255,.5));animation:titleShimmer 4s ease-in-out infinite;}
+@keyframes titleShimmer{0%,100%{filter:drop-shadow(0 0 20px rgba(200,100,255,.5))}50%{filter:drop-shadow(0 0 40px rgba(255,200,100,.7))}}
+.title-sub{font-family:'Cinzel',serif;font-size:clamp(.9rem,2.5vw,1.4rem);color:var(--gold2);letter-spacing:.3em;text-transform:uppercase;margin-bottom:2.5rem;opacity:.9;}
+.title-story{max-width:600px;font-size:1.15rem;line-height:1.8;color:var(--text);margin-bottom:2.5rem;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:1.5rem 2rem;box-shadow:0 0 40px rgba(150,50,255,.15),inset 0 0 30px rgba(100,0,200,.08);}
+.title-story strong{color:var(--gold);font-family:'Cinzel',serif;}
+.mode-select-title{font-family:'Cinzel',serif;font-size:1rem;letter-spacing:.2em;color:var(--violet);text-transform:uppercase;margin-bottom:1rem;}
+.mode-grid{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-bottom:2rem;}
+.mode-btn{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:1rem 1.6rem;cursor:pointer;transition:all .25s;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-width:130px;box-shadow:0 4px 20px rgba(0,0,0,.4);}
+.mode-btn:hover{transform:translateY(-4px) scale(1.04);}
+.mode-btn.active{border-color:var(--gold);box-shadow:0 0 25px rgba(255,215,0,.4),inset 0 0 20px rgba(255,215,0,.05);}
+.mode-btn .mode-icon{font-size:2rem;}.mode-btn .mode-name{font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.1em;color:var(--gold);}.mode-btn .mode-desc{font-size:.78rem;color:var(--muted);}
+.start-btn{font-family:'Cinzel Decorative',serif;font-size:1.2rem;font-weight:700;background:linear-gradient(135deg,#7b00ff,#ff00aa,#ff8800);border:none;border-radius:50px;padding:1rem 3rem;color:#fff;cursor:pointer;letter-spacing:.1em;box-shadow:0 0 30px rgba(200,0,255,.5),0 8px 30px rgba(0,0,0,.4);transition:all .3s;position:relative;overflow:hidden;}
+.start-btn:hover{transform:scale(1.06);box-shadow:0 0 60px rgba(200,0,255,.8),0 12px 40px rgba(0,0,0,.5);}
+#screen-game{display:none;min-height:100vh;padding:1rem;max-width:900px;margin:0 auto;}
+.wizard-banner{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:1rem 1.5rem;margin-bottom:1rem;display:flex;align-items:center;gap:1.2rem;box-shadow:0 0 30px rgba(150,50,255,.12),inset 0 0 20px rgba(100,0,200,.06);position:relative;overflow:hidden;transition:border-color .5s,box-shadow .5s;}
+.wizard-portrait{font-size:3.5rem;line-height:1;filter:drop-shadow(0 0 15px rgba(200,100,255,.6));animation:wizardBob 2.5s ease-in-out infinite;flex-shrink:0;}
+@keyframes wizardBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+.wizard-info{flex:1;}.wizard-name{font-family:'Cinzel',serif;font-size:1.3rem;font-weight:700;margin-bottom:.1rem;}.wizard-title{font-size:.88rem;color:var(--muted);margin-bottom:.5rem;font-style:italic;}
+.hp-section{display:flex;align-items:center;gap:.6rem;}.hp-label{font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:.1em;color:var(--muted);}
+.hp-track{flex:1;height:14px;background:rgba(0,0,0,.5);border-radius:7px;overflow:hidden;border:1px solid rgba(255,255,255,.1);position:relative;}
+.hp-fill{height:100%;border-radius:7px;background:linear-gradient(90deg,#ff2244,#ff8800,#ffd700);transition:width .6s cubic-bezier(.34,1.56,.64,1);position:relative;}
+.hp-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.3) 0%,transparent 100%);border-radius:7px;}
+.hp-numbers{font-family:'Cinzel',serif;font-size:.78rem;color:var(--gold);white-space:nowrap;}
+.wizard-taunt{font-size:.88rem;color:var(--rose);font-style:italic;margin-top:.4rem;min-height:1.2em;}
+.stats-bar{display:flex;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap;}
+.stat-chip{background:var(--panel);border:1px solid var(--border);border-radius:50px;padding:.35rem .9rem;font-family:'Cinzel',serif;font-size:.8rem;display:flex;align-items:center;gap:.4rem;}
+.stat-chip .slabel{color:var(--muted);font-size:.72rem;letter-spacing:.08em;}.stat-chip .sval{color:var(--gold);font-weight:700;}
+.spell-bar{flex:1;background:var(--panel);border:1px solid var(--border);border-radius:50px;padding:.35rem 1rem;display:flex;align-items:center;gap:.6rem;}
+.spell-label{font-family:'Cinzel',serif;font-size:.75rem;color:var(--muted);}.spell-track{flex:1;height:8px;background:rgba(0,0,0,.5);border-radius:4px;overflow:hidden;}
+.spell-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--sapphire),var(--violet),var(--rose));transition:width .4s ease;}
+.question-card{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:1.5rem 2rem;margin-bottom:1rem;box-shadow:0 0 40px rgba(150,50,255,.1),inset 0 0 30px rgba(100,0,200,.05);position:relative;overflow:hidden;animation:cardIn .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.question-card::before{content:'✦';position:absolute;top:.8rem;right:1rem;font-size:1.2rem;color:var(--gold);opacity:.3;animation:spinRune 8s linear infinite;}
+@keyframes spinRune{to{transform:rotate(360deg)}}
+.q-category{font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:.2em;color:var(--violet);text-transform:uppercase;margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem;}
+.q-category::before,.q-category::after{content:'—';opacity:.4;}
+.q-text{font-size:1.2rem;line-height:1.7;color:var(--text);margin-bottom:1.2rem;}
+.q-text .hl{color:var(--gold);font-weight:600;font-family:'Cinzel',serif;text-shadow:0 0 10px rgba(255,215,0,.4);}
+.q-text .hl2{color:var(--emerald);font-weight:600;font-family:'Cinzel',serif;text-shadow:0 0 10px rgba(0,255,136,.3);}
+.q-text .hl3{color:var(--sapphire);font-weight:600;text-shadow:0 0 10px rgba(0,207,255,.3);}
+#spellCanvas{display:none;width:100%;border-radius:14px;border:1px solid rgba(150,50,255,.3);margin-bottom:1.2rem;background:rgba(5,2,15,.9);box-shadow:0 0 20px rgba(150,50,255,.15),inset 0 0 30px rgba(50,0,100,.4);}
+.choices-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+@media(max-width:480px){.choices-grid{grid-template-columns:1fr;}}
+.choice-btn{background:rgba(15,8,35,.9);border:1.5px solid rgba(150,60,255,.35);border-radius:14px;padding:1rem 1.3rem;color:var(--text);cursor:pointer;font-size:1.05rem;font-family:'Crimson Pro',serif;text-align:center;min-height:72px;transition:all .2s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.choice-btn:not(:disabled):hover{border-color:var(--gold);transform:translateY(-4px) scale(1.02);box-shadow:0 8px 25px rgba(200,100,255,.3),0 0 15px rgba(255,215,0,.2);color:var(--gold);}
+.choice-btn:not(:disabled):active{transform:scale(.97);}
+.choice-btn.correct{background:rgba(0,80,40,.9);border-color:var(--emerald);box-shadow:0 0 30px rgba(0,255,136,.5),inset 0 0 20px rgba(0,255,136,.1);color:var(--emerald);font-weight:600;animation:correctFlash .5s ease;}
+@keyframes correctFlash{0%,100%{transform:scale(1)}30%{transform:scale(1.06)}60%{transform:scale(.98)}}
+.choice-btn.wrong{background:rgba(80,0,20,.9);border-color:var(--crimson);box-shadow:0 0 20px rgba(255,0,50,.4);color:var(--crimson);animation:wrongShake .4s ease;}
+@keyframes wrongShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.choice-btn.dimmed{opacity:.25;pointer-events:none;}
+.result-row{display:none;margin-top:1rem;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.result-row.show{display:flex;}
+.hint-box{flex:1;background:rgba(30,0,60,.7);border:1px solid rgba(200,100,255,.3);border-radius:12px;padding:.8rem 1.1rem;font-size:.95rem;color:var(--muted);font-style:italic;min-width:0;}
+.hint-box strong{color:var(--gold);font-style:normal;}
+.next-btn{font-family:'Cinzel',serif;font-size:.9rem;font-weight:700;background:linear-gradient(135deg,var(--violet),#5500cc);border:none;border-radius:50px;padding:.7rem 1.8rem;color:#fff;cursor:pointer;letter-spacing:.08em;white-space:nowrap;box-shadow:0 4px 20px rgba(150,0,255,.4);transition:all .25s;}
+.next-btn:hover{transform:scale(1.05);box-shadow:0 6px 30px rgba(200,0,255,.6);}
+.scroll-section{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:1rem 1.5rem;display:flex;align-items:flex-start;gap:.8rem;font-size:.92rem;color:var(--muted);font-style:italic;box-shadow:inset 0 0 20px rgba(100,0,200,.05);}
+.scroll-icon{font-size:1.5rem;flex-shrink:0;}.scroll-text{line-height:1.6;}.scroll-text strong{color:var(--violet);font-style:normal;}
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(5,2,15,.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s;}
+.overlay.show{opacity:1;pointer-events:all;}
+.overlay-card{background:linear-gradient(160deg,#1a0835 0%,#0d0620 60%,#1a0520 100%);border:1px solid rgba(200,100,255,.4);border-radius:28px;padding:2.5rem 2.5rem 2rem;max-width:480px;width:90%;text-align:center;box-shadow:0 0 80px rgba(200,0,255,.3),0 0 150px rgba(100,0,200,.15),inset 0 0 40px rgba(150,0,255,.08);position:relative;overflow:hidden;animation:cardPop .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes cardPop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.ov-emoji{font-size:5rem;margin-bottom:.5rem;display:block;animation:ovBob 2s ease-in-out infinite;}
+@keyframes ovBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.ov-title{font-family:'Cinzel Decorative',serif;font-size:1.8rem;font-weight:900;margin-bottom:.5rem;}
+.ov-sub{font-size:1rem;color:var(--muted);margin-bottom:1.5rem;font-style:italic;line-height:1.6;}
+.ov-btn{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;border:none;border-radius:50px;padding:.9rem 2.5rem;cursor:pointer;letter-spacing:.1em;transition:all .25s;}
+.ov-btn:hover{transform:scale(1.07);}
+.spell-particle{position:fixed;pointer-events:none;z-index:200;border-radius:50%;animation:spellFly 1.2s ease-out forwards;}
+@keyframes spellFly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0)}}
+.dmg-float{position:fixed;pointer-events:none;z-index:201;font-family:'Cinzel Decorative',serif;font-size:2rem;font-weight:900;animation:dmgRise 1.6s ease-out forwards;text-shadow:0 0 20px currentColor;}
+@keyframes dmgRise{0%{opacity:1;transform:translateY(0) scale(1.2)}100%{opacity:0;transform:translateY(-80px) scale(.8)}}
+@keyframes bannerShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.go-score{font-family:'Cinzel Decorative',serif;font-size:2.5rem;color:var(--gold);text-shadow:0 0 30px rgba(255,215,0,.5);margin:.5rem 0;}
+@media(max-width:600px){.question-card{padding:1rem 1.1rem;}.wizard-banner{flex-wrap:wrap;}.stats-bar{gap:.4rem;}}
+</style>
+</head>
+<body>
+<div class="cosmic-bg"></div>
+<div class="stars"></div>
+<div class="rune" style="left:5%;animation-duration:18s;animation-delay:0s;">ᚱ</div>
+<div class="rune" style="left:20%;animation-duration:22s;animation-delay:4s;">ᛏ</div>
+<div class="rune" style="left:40%;animation-duration:16s;animation-delay:8s;">ᚹ</div>
+<div class="rune" style="left:60%;animation-duration:24s;animation-delay:2s;">ᛒ</div>
+<div class="rune" style="left:75%;animation-duration:19s;animation-delay:6s;">ᚦ</div>
+<div class="rune" style="left:88%;animation-duration:20s;animation-delay:11s;">ᚨ</div>
+
+<div id="screen-title">
+  <div class="title-emblem">🧙‍♂️</div>
+  <h1 class="title-main">Scale Sorcery</h1>
+  <p class="title-sub">✦ Wizard Dilation Academy ✦</p>
+  <div class="title-story">
+    <p>The <strong>Dark Wizards of Distortion</strong> have shattered the <strong>Crystal of True Scale</strong>, warping every shape in the realm. Mountains stretch to needles. Villages shrink to specks. Chaos reigns!</p>
+    <br>
+    <p>Only a <strong>Scale Sorcerer</strong> — a master of <em>dilations</em> — can banish each wizard and restore the kingdom. Answer their riddles, cast your spells, and save the land!</p>
+  </div>
+  <p class="mode-select-title">⚗ Choose Your Grimoire ⚗</p>
+  <div class="mode-grid" id="modeGrid">
+    <div class="mode-btn active" data-mode="visual" onclick="selectMode('visual',this)"><span class="mode-icon">🔮</span><span class="mode-name">Visions</span><span class="mode-desc">Coord planes & shapes</span></div>
+    <div class="mode-btn" data-mode="math" onclick="selectMode('math',this)"><span class="mode-icon">📜</span><span class="mode-name">Scrolls</span><span class="mode-desc">Pure number spells</span></div>
+    <div class="mode-btn" data-mode="world" onclick="selectMode('world',this)"><span class="mode-icon">🌍</span><span class="mode-name">Realms</span><span class="mode-desc">Real-world magic</span></div>
+    <div class="mode-btn" data-mode="mixed" onclick="selectMode('mixed',this)"><span class="mode-icon">✨</span><span class="mode-name">Arcane Mix</span><span class="mode-desc">All spell types</span></div>
+  </div>
+  <button class="start-btn" onclick="startGame()">⚡ Begin the Quest ⚡</button>
+</div>
+
+<div id="screen-game">
+  <div class="wizard-banner" id="wizardBanner">
+    <div class="wizard-portrait" id="wzPortrait">🧙‍♂️</div>
+    <div class="wizard-info">
+      <div class="wizard-name" id="wzName">Zalgothar</div>
+      <div class="wizard-title" id="wzTitle">The Stretcher of Realms</div>
+      <div class="hp-section">
+        <span class="hp-label">ARCANE HP</span>
+        <div class="hp-track"><div class="hp-fill" id="hpFill"></div></div>
+        <span class="hp-numbers"><span id="hpCur">10</span>/<span id="hpMax">10</span></span>
+      </div>
+      <div class="wizard-taunt" id="wzTaunt">"You dare challenge my dilations?"</div>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-chip"><span class="slabel">MANA</span><span class="sval" id="scoreEl">0</span></div>
+    <div class="stat-chip"><span class="slabel">RANK</span><span class="sval" id="levelEl">1</span></div>
+    <div class="stat-chip"><span class="slabel">STREAK</span><span class="sval" id="streakEl">0</span>🔥</div>
+    <div class="stat-chip"><span class="slabel">LIVES</span><span class="sval" id="livesEl">❤️❤️❤️</span></div>
+    <div class="spell-bar"><span class="spell-label">SPELL POWER</span><div class="spell-track"><div class="spell-fill" id="spellFill" style="width:0%"></div></div></div>
+  </div>
+  <div class="question-card" id="questionCard">
+    <div class="q-category" id="qCategory">Dilation Spell</div>
+    <div class="q-text" id="qText">Loading spell...</div>
+    <canvas id="spellCanvas" height="220"></canvas>
+    <div class="choices-grid" id="choicesGrid"></div>
+    <div class="result-row" id="resultRow">
+      <div class="hint-box" id="hintBox"></div>
+      <button class="next-btn" onclick="loadQuestion()">⚡ Next Spell</button>
+    </div>
+  </div>
+  <div class="scroll-section">
+    <span class="scroll-icon">📜</span>
+    <div class="scroll-text" id="scrollText"><strong>Scroll of Scale:</strong> A dilation multiplies every coordinate by the <em>scale factor k</em>. Point (x,y) → (kx, ky). If k&gt;1: enlarges. If 0&lt;k&lt;1: shrinks.</div>
+  </div>
+</div>
+
+<div class="overlay" id="ovDefeated">
+  <div class="overlay-card">
+    <span class="ov-emoji" id="ovDEmoji">💫</span>
+    <div class="ov-title" id="ovDTitle" style="background:linear-gradient(135deg,var(--gold),var(--rose));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">WIZARD BANISHED!</div>
+    <div class="ov-sub" id="ovDSub">The realm grows safer...</div>
+    <button class="ov-btn" id="ovDBtn" style="background:linear-gradient(135deg,#7b00ff,#ff00aa);color:#fff;box-shadow:0 6px 25px rgba(150,0,255,.5);">Face Next Wizard!</button>
+  </div>
+</div>
+
+<div class="overlay" id="ovLevelUp">
+  <div class="overlay-card">
+    <span class="ov-emoji">✨</span>
+    <div class="ov-title" id="ovLTitle" style="background:linear-gradient(135deg,var(--sapphire),var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">RANK UP!</div>
+    <div class="ov-sub" id="ovLSub">Your sorcery grows stronger!</div>
+    <button class="ov-btn" onclick="closeLevelUp()" style="background:linear-gradient(135deg,#00aaff,#00ff88);color:#000;box-shadow:0 6px 25px rgba(0,200,255,.5);">Continue!</button>
+  </div>
+</div>
+
+<div class="overlay" id="ovGameOver">
+  <div class="overlay-card">
+    <span class="ov-emoji">💀</span>
+    <div class="ov-title" style="color:var(--crimson);">SPELL SHATTERED</div>
+    <div class="go-score" id="goScore">0</div>
+    <div class="ov-sub">The Dark Wizards celebrate... for now.</div>
+    <button class="ov-btn" onclick="restartGame()" style="background:linear-gradient(135deg,var(--crimson),#ff8800);color:#fff;box-shadow:0 6px 25px rgba(255,0,50,.5);">🔁 Try Again</button>
+  </div>
+</div>
+
+<div class="overlay" id="ovWin">
+  <div class="overlay-card">
+    <span class="ov-emoji">👑</span>
+    <div class="ov-title" style="background:linear-gradient(135deg,var(--gold),var(--emerald),var(--sapphire));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">THE REALM IS SAVED!</div>
+    <div class="ov-sub">All Dark Wizards have been banished! The Crystal of True Scale blazes with light. You are the greatest Scale Sorcerer of the age!</div>
+    <div class="go-score" id="winScore">0</div>
+    <button class="ov-btn" onclick="restartGame()" style="background:linear-gradient(135deg,var(--gold),var(--amber));color:#000;box-shadow:0 6px 25px rgba(255,200,0,.6);">✨ Play Again</button>
+  </div>
+</div>
+
+<script>
+const WIZARDS=[
+  {name:"Zalgothar",title:"The Realm Stretcher",emoji:"🧙‍♂️",hp:5,color:"#ff4488",intro:'"Your tiny coordinates mean nothing to me, whelp!"',taunt:'"Double my shapes, triple my power!"',defeated:"Zalgothar's stretched towers collapse back to normal size!",scrollHint:"Zalgothar stretches shapes with scale factors &gt;1. Multiply each coordinate by k!"},
+  {name:"Vexora the Shrinker",title:"Mistress of Contraction",emoji:"🧝‍♀️",hp:7,color:"#aa44ff",intro:'"I shall squeeze your hopes into nothingness!"',taunt:'"Half your size, half your power!"',defeated:"Vexora's shrunken kingdom pops back to full magnificence!",scrollHint:"Vexora shrinks shapes. Scale factors between 0 and 1 make coordinates smaller!"},
+  {name:"Lord Scaleus",title:"Master of Proportions",emoji:"🧛‍♂️",hp:8,color:"#00cfff",intro:'"Every vertex bends to MY scale factor!"',taunt:'"Can you find the dilated coordinates?"',defeated:"Lord Scaleus's warped proportions snap back into perfect harmony!",scrollHint:"For shape dilations, multiply EVERY vertex by the scale factor k."},
+  {name:"Grimhilda",title:"The Factor Witch",emoji:"🧙‍♀️",hp:10,color:"#00ff88",intro:'"Find my scale factor... if you dare!"',taunt:'"Which scale factor did I use? You will never know!"',defeated:"Grimhilda's mysterious scaling spells unravel at last!",scrollHint:"To FIND scale factor k: divide new coordinate by original. New ÷ Original = k."},
+  {name:"Morpheus the Absolute",title:"Grand Archmage of Distortion",emoji:"🔮",hp:12,color:"#ffd700",intro:'"The Crystal of True Scale is MINE! You cannot stop me!"',taunt:'"Your equations falter before the Grand Archmage!"',defeated:"The Grand Archmage falls — the Crystal of True Scale blazes with restored light!",scrollHint:"Grand challenge: dilation from origin scales all coordinates equally. (x,y) → (kx,ky)"}
+];
+const TAUNT_POOL=['"Pathetic! My distortions are endless!"','"Your coordinates are MINE to warp!"','"Keep guessing, little sorcerer!"','"The realm trembles at my dilations!"','"Is that the best spell you have?"'];
+const CORRECT_TAUNT=['"L-lucky hit! It will not happen again!"','"Impossible! How did you know?!"','"ARGH! My HP..."','"You dare diminish my power!"'];
+
+let score=0,level=1,streak=0,lives=3,levelProgress=0;
+let wizardIdx=0,wizardHp=0,wizardMaxHp=0;
+let gameMode='visual',currentQ=null,answered=false;
+
+function selectMode(m,el){
+  gameMode=m;
+  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+}
+function startGame(){
+  document.getElementById('screen-title').style.display='none';
+  document.getElementById('screen-game').style.display='block';
+  score=0;level=1;streak=0;lives=3;levelProgress=0;
+  loadWizard(0);loadQuestion();updateStats();
+}
+function loadWizard(idx){
+  wizardIdx=Math.min(idx,WIZARDS.length-1);
+  const w=WIZARDS[wizardIdx];
+  wizardHp=w.hp;wizardMaxHp=w.hp;
+  document.getElementById('wzPortrait').textContent=w.emoji;
+  document.getElementById('wzName').textContent=w.name;
+  document.getElementById('wzTitle').textContent=w.title;
+  document.getElementById('wzTaunt').textContent=w.intro;
+  document.getElementById('hpCur').textContent=wizardHp;
+  document.getElementById('hpMax').textContent=wizardMaxHp;
+  document.getElementById('hpFill').style.width='100%';
+  const b=document.getElementById('wizardBanner');
+  b.style.borderColor=w.color+'55';
+  b.style.boxShadow=`0 0 30px ${w.color}22,inset 0 0 20px ${w.color}08`;
+  document.getElementById('scrollText').innerHTML=`<strong>Ancient Scroll:</strong> ${w.scrollHint}`;
+}
+function updateWizardHp(){
+  document.getElementById('hpFill').style.width=Math.max(0,wizardHp/wizardMaxHp*100)+'%';
+  document.getElementById('hpCur').textContent=wizardHp;
+  const b=document.getElementById('wizardBanner');
+  b.style.animation='none';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.animation='bannerShake .4s ease';}));
+}
+function dealDamage(){
+  wizardHp=Math.max(0,wizardHp-1);updateWizardHp();
+  document.getElementById('wzTaunt').textContent=pick(CORRECT_TAUNT);
+  spawnDmg('-1 HP',WIZARDS[wizardIdx].color);
+  spawnParticles(20,WIZARDS[wizardIdx].color);
+  if(wizardHp<=0)setTimeout(()=>showWizardDefeated(),700);
+}
+function showWizardDefeated(){
+  const w=WIZARDS[wizardIdx];
+  document.getElementById('ovDEmoji').textContent=w.emoji;
+  document.getElementById('ovDSub').textContent=w.defeated;
+  if(wizardIdx>=WIZARDS.length-1){
+    document.getElementById('ovDTitle').textContent='REALM RESTORED!';
+    document.getElementById('ovDBtn').textContent='Claim Victory! 👑';
+    document.getElementById('ovDBtn').onclick=()=>{
+      document.getElementById('ovDefeated').classList.remove('show');
+      document.getElementById('winScore').textContent=score+' mana';
+      document.getElementById('ovWin').classList.add('show');
+    };
+  } else {
+    document.getElementById('ovDTitle').textContent='WIZARD BANISHED!';
+    document.getElementById('ovDBtn').textContent='Face Next Wizard! ⚡';
+    document.getElementById('ovDBtn').onclick=()=>nextWizard();
+  }
+  spawnParticles(50,w.color);
+  document.getElementById('ovDefeated').classList.add('show');
+}
+function nextWizard(){
+  document.getElementById('ovDefeated').classList.remove('show');
+  if(wizardIdx>=WIZARDS.length-1){restartGame();return;}
+  score+=100;loadWizard(wizardIdx+1);loadQuestion();updateStats();
+}
+function restartGame(){
+  ['ovGameOver','ovDefeated','ovWin'].forEach(id=>document.getElementById(id).classList.remove('show'));
+  score=0;level=1;streak=0;lives=3;levelProgress=0;
+  loadWizard(0);loadQuestion();updateStats();
+}
+
+// --- QUESTION SYSTEM ---
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function isDupeCoord(arr,x,y){return arr.some(([a,b])=>Math.abs(a-x)<.01&&Math.abs(b-y)<.01);}
+
+function genNumChoices(correct,wrong=[]){
+  const s=new Set([correct]);
+  for(const w of wrong)if(!s.has(w)&&w>0)s.add(w);
+  let tries=0;
+  while(s.size<4&&tries++<60){
+    const d=pick([1,2,3,4,5,6,8,10,12]);
+    const c=parseFloat((correct+(Math.random()<.5?1:-1)*d).toFixed(2));
+    if(c>0&&!s.has(c))s.add(c);
+  }
+  return shuffle([...s]);
+}
+function genCoordChoices(cx,cy){
+  const s=[[cx,cy]];
+  const cands=[[cx+2,cy+2],[cx+1,cy+1],[cx+3,cy],[cx,cy+3],[cx+2,cy],[cx,cy+2],[cx+4,cy+1],[cx+1,cy+4],[Math.round(cx/2),Math.round(cy/2)],[cx+3,cy+2]];
+  for(const[ox,oy]of cands){if(s.length>=4)break;if(Number.isInteger(ox)&&Number.isInteger(oy)&&ox>=0&&oy>=0&&!isDupeCoord(s,ox,oy))s.push([ox,oy]);}
+  let f=1;while(s.length<4&&f<30){const ox=cx+f,oy=cy+f;if(!isDupeCoord(s,ox,oy))s.push([ox,oy]);f++;}
+  return shuffle(s);
+}
+
+const WHOLE_SF=[2,3,4];
+const ALL_SF=[2,3,4,0.5,0.25,1.5];
+const PTS=[[1,2],[2,1],[2,3],[3,1],[1,3],[2,2],[3,2],[1,1]];
+
+const QBANKS={
+  visual:[
+    ()=>{const sf=pick(WHOLE_SF),pt=pick(PTS),nx=pt[0]*sf,ny=pt[1]*sf;return{cat:'🔮 Coordinate Vision',text:`The wizard warps point <span class="hl">(${pt[0]}, ${pt[1]})</span> from the origin with scale factor <span class="hl2">${sf}</span>. Where does it land?`,answer:null,coordAns:[nx,ny],choices:genCoordChoices(nx,ny),hint:`Multiply both by ${sf}: (${pt[0]}×${sf}, ${pt[1]}×${sf}) = <strong>(${nx}, ${ny})</strong>`,drawFn:(c,W,H)=>drawGrid(c,W,H,[pt],[[nx,ny]],sf,false)};},
+    ()=>{const shapes=[{pts:[[1,1],[3,1],[2,3]],label:'triangle'},{pts:[[1,1],[4,1],[4,3],[1,3]],label:'rectangle'},{pts:[[2,1],[4,2],[3,4],[1,3]],label:'quadrilateral'}];const shp=pick(shapes),sf=pick(WHOLE_SF),newPts=shp.pts.map(([x,y])=>[x*sf,y*sf]),vi=rnd(0,shp.pts.length-1),ov=shp.pts[vi],nv=newPts[vi];return{cat:'🔮 Shape Dilation',text:`A <span class="hl">${shp.label}</span> is dilated by factor <span class="hl2">${sf}</span>. Where does vertex <span class="hl">(${ov[0]},${ov[1]})</span> land?`,answer:null,coordAns:[nv[0],nv[1]],choices:genCoordChoices(nv[0],nv[1]),hint:`Multiply vertex by ${sf}: (${ov[0]}×${sf}, ${ov[1]}×${sf}) = <strong>(${nv[0]}, ${nv[1]})</strong>`,drawFn:(c,W,H)=>drawGrid(c,W,H,shp.pts,newPts,sf,true)};},
+    ()=>{const sf=pick(WHOLE_SF),pt=pick(PTS),nx=pt[0]*sf,ny=pt[1]*sf,wrong=[sf*2,sf+1,sf-1].filter(v=>v>0&&v!==sf);return{cat:'📐 Reverse Spell',text:`Point <span class="hl">(${pt[0]},${pt[1]})</span> was dilated to <span class="hl2">(${nx},${ny})</span>. What scale factor did the wizard use?`,answer:sf,coordAns:null,choices:genNumChoices(sf,wrong),hint:`Divide new ÷ original: ${nx}÷${pt[0]} = <strong>${sf}</strong>`,drawFn:(c,W,H)=>drawGrid(c,W,H,[pt],[[nx,ny]],sf,false)};}
+  ],
+  math:[
+    ()=>{const sf=pick(ALL_SF),orig=rnd(2,12),correct=parseFloat((orig*sf).toFixed(2));return{cat:'📜 Scale Scroll',text:`A shape side is <span class="hl">${orig}</span> units. Scale factor <span class="hl2">${sf}</span>. New length?`,answer:correct,coordAns:null,choices:genNumChoices(correct,[orig*2,orig+sf]),hint:`${orig} × ${sf} = <strong>${correct}</strong>`};},
+    ()=>{const sf=pick(WHOLE_SF),orig=rnd(2,8),na=orig*sf*orig*sf;return{cat:'📜 Area Amplification',text:`A square has area <span class="hl">${orig*orig}</span>. Dilated by factor <span class="hl2">${sf}</span>. New AREA?`,answer:na,coordAns:null,choices:genNumChoices(na,[orig*orig*sf,na*2]),hint:`Area scales by k²: ${orig*orig}×${sf}² = <strong>${na}</strong>`};},
+    ()=>{const sf=pick(WHOLE_SF),p=rnd(3,6)*4,correct=p*sf;return{cat:'📜 Perimeter Power',text:`Perimeter is <span class="hl">${p}</span>. Dilated by <span class="hl2">${sf}</span>. New perimeter?`,answer:correct,coordAns:null,choices:genNumChoices(correct,[p+sf,p*sf*sf]),hint:`Perimeter scales linearly: ${p}×${sf} = <strong>${correct}</strong>`};},
+    ()=>{const sf=pick(WHOLE_SF),orig=rnd(2,10),nv=orig*sf,wrong=[sf+1,sf-1,sf*2].filter(v=>v>0&&v!==sf);return{cat:'🔍 Factor Finding',text:`Side grew from <span class="hl">${orig}</span> to <span class="hl2">${nv}</span>. Find the scale factor.`,answer:sf,coordAns:null,choices:genNumChoices(sf,wrong),hint:`${nv}÷${orig} = <strong>${sf}</strong>`};},
+    ()=>{const sf=pick([0.5,0.25,0.75]),orig=rnd(4,16),correct=parseFloat((orig*sf).toFixed(2));return{cat:'🪄 Shrink Spell',text:`Length <span class="hl">${orig}</span> shrunk by factor <span class="hl2">${sf}</span>. New length?`,answer:correct,coordAns:null,choices:genNumChoices(correct,[orig,orig/sf,orig-1].filter(v=>v>0&&Math.abs(v-correct)>.01)),hint:`${orig}×${sf} = <strong>${correct}</strong> (k<1 means shrink!)`};}
+  ],
+  world:[
+    ()=>{const sf=pick([2,3,4,5]),r=rnd(5,20),m=r*sf;return{cat:'🌍 Realm Cartography',text:`Map scale factor is <span class="hl">${sf}</span>. Road is <span class="hl2">${r} leagues</span> real. Map distance?`,answer:m,coordAns:null,choices:genNumChoices(m,[r+sf,r/sf,r*2]),hint:`${r}×${sf} = <strong>${m}</strong>`};},
+    ()=>{const sf=pick([2,3,0.5]),h=rnd(10,50),nh=parseFloat((h*sf).toFixed(1));return{cat:'🏰 Architectural Alchemy',text:`The enchanted tower is <span class="hl">${h} feet</span> tall. Scaled by <span class="hl2">${sf}</span>. New height?`,answer:nh,coordAns:null,choices:genNumChoices(nh,[h+sf,h/sf,h*2].filter(v=>v>0&&Math.abs(v-nh)>.01)),hint:`${h}×${sf} = <strong>${nh} feet</strong>`};},
+    ()=>{const sf=pick(WHOLE_SF),s=rnd(3,8),na=s*sf*s*sf;return{cat:'🔮 Crystal Garden',text:`Square garden side <span class="hl">${s}m</span> dilated by <span class="hl2">×${sf}</span>. New AREA?`,answer:na,coordAns:null,choices:genNumChoices(na,[s*s*sf,s*sf,na*2]),hint:`New side=${s*sf}m, Area=${s*sf}²=<strong>${na}m²</strong>`};}
+  ]
+};
+function getQuestion(){
+  let pool;
+  if(gameMode==='mixed'){pool=[...QBANKS.visual,...QBANKS.math,...QBANKS.world];}
+  else{pool=QBANKS[gameMode]||QBANKS.math;}
+  return pick(pool)();
+}
+
+function drawGrid(ctx,W,H,origPts,newPts,sf,isShape){
+  const allPts=[...origPts,...newPts];
+  const maxV=Math.max(...allPts.flat(),5)+2;
+  const pad=44,areaW=W-pad*2,areaH=H-pad*2;
+  const unit=Math.min(areaW,areaH)/maxV;
+  const tx=x=>pad+x*unit,ty=y=>H-pad-y*unit;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='rgba(5,2,15,.95)';ctx.fillRect(0,0,W,H);
+  for(let i=0;i<=maxV+1;i++){
+    ctx.beginPath();ctx.strokeStyle=i===0?'rgba(180,100,255,.6)':'rgba(100,50,180,.2)';ctx.lineWidth=i===0?1.5:.8;
+    ctx.moveTo(tx(i),pad-10);ctx.lineTo(tx(i),H-pad+10);ctx.moveTo(pad-10,ty(i));ctx.lineTo(W-pad+10,ty(i));ctx.stroke();
+    if(i>0&&i<=maxV){ctx.fillStyle='rgba(153,120,204,.8)';ctx.font='11px serif';ctx.textAlign='center';ctx.fillText(i,tx(i),H-pad+18);ctx.textAlign='right';ctx.fillText(i,pad-6,ty(i)+4);}
+  }
+  ctx.beginPath();ctx.strokeStyle='rgba(200,120,255,.8)';ctx.lineWidth=2;ctx.moveTo(pad-10,ty(0));ctx.lineTo(W-pad+18,ty(0));ctx.moveTo(tx(0),H-pad+10);ctx.lineTo(tx(0),pad-18);ctx.stroke();
+  ctx.fillStyle='rgba(200,120,255,.8)';ctx.beginPath();ctx.moveTo(W-pad+18,ty(0)-5);ctx.lineTo(W-pad+28,ty(0));ctx.lineTo(W-pad+18,ty(0)+5);ctx.fill();
+  ctx.beginPath();ctx.moveTo(tx(0)-5,pad-18);ctx.lineTo(tx(0),pad-28);ctx.lineTo(tx(0)+5,pad-18);ctx.fill();
+  ctx.font='bold 13px serif';ctx.textAlign='left';ctx.fillStyle='rgba(200,120,255,.8)';ctx.fillText('x',W-pad+22,ty(0)+5);ctx.fillText('y',tx(0)+6,pad-20);
+  ctx.fillStyle='rgba(100,200,255,.7)';ctx.textAlign='center';ctx.fillText('O',tx(0)-8,ty(0)+16);
+  if(isShape&&origPts.length>1){ctx.beginPath();ctx.moveTo(tx(origPts[0][0]),ty(origPts[0][1]));for(let i=1;i<origPts.length;i++)ctx.lineTo(tx(origPts[i][0]),ty(origPts[i][1]));ctx.closePath();ctx.strokeStyle='#00cfff';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='rgba(0,207,255,.08)';ctx.fill();}
+  if(isShape&&newPts.length>1){ctx.beginPath();ctx.moveTo(tx(newPts[0][0]),ty(newPts[0][1]));for(let i=1;i<newPts.length;i++)ctx.lineTo(tx(newPts[i][0]),ty(newPts[i][1]));ctx.closePath();ctx.setLineDash([6,4]);ctx.strokeStyle='#ff66cc';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba(255,102,204,.08)';ctx.fill();}
+  if(!isShape){for(const[nx,ny]of newPts){ctx.beginPath();ctx.setLineDash([4,6]);ctx.strokeStyle='rgba(255,215,0,.2)';ctx.lineWidth=1.2;ctx.moveTo(tx(0),ty(0));ctx.lineTo(tx(nx),ty(ny));ctx.stroke();ctx.setLineDash([]);}}
+  for(const[px,py]of origPts){ctx.beginPath();ctx.arc(tx(px),ty(py),7,0,Math.PI*2);ctx.fillStyle='rgba(0,207,255,.9)';ctx.fill();ctx.strokeStyle='#00cfff';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='rgba(200,230,255,.95)';ctx.font='bold 12px serif';ctx.textAlign='left';ctx.fillText(`(${px},${py})`,tx(px)+10,ty(py)-6);}
+  for(const[px,py]of newPts){ctx.beginPath();ctx.arc(tx(px),ty(py),7,0,Math.PI*2);ctx.fillStyle='rgba(255,102,204,.9)';ctx.fill();ctx.strokeStyle='#ff66cc';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='rgba(255,200,240,.95)';ctx.font='bold 12px serif';ctx.textAlign='left';ctx.fillText(`(${px},${py})`,tx(px)+10,ty(py)-6);}
+  ctx.fillStyle='rgba(255,215,0,.8)';ctx.font='bold 13px serif';ctx.textAlign='right';ctx.fillText(`k = ${sf}`,W-10,20);
+}
+
+function loadQuestion(){
+  document.getElementById('resultRow').classList.remove('show');
+  document.getElementById('ovLevelUp').classList.remove('show');
+  currentQ=getQuestion();answered=false;
+  document.getElementById('qCategory').innerHTML=currentQ.cat;
+  document.getElementById('qText').innerHTML=currentQ.text;
+  const canvas=document.getElementById('spellCanvas');
+  if(currentQ.drawFn){
+    canvas.style.display='block';
+    const W=canvas.offsetWidth||600;canvas.width=W;canvas.height=220;
+    currentQ.drawFn(canvas.getContext('2d'),W,220);
+  } else {canvas.style.display='none';}
+  const grid=document.getElementById('choicesGrid');grid.innerHTML='';
+  currentQ.choices.forEach(ch=>{
+    const btn=document.createElement('button');btn.className='choice-btn';
+    btn.textContent=currentQ.coordAns?`(${ch[0]}, ${ch[1]})`:ch;
+    btn.addEventListener('click',()=>handleChoice(btn,ch));
+    grid.appendChild(btn);
+  });
+}
+
+function isCorrect(ch){
+  if(currentQ.coordAns)return Array.isArray(ch)&&Math.abs(ch[0]-currentQ.coordAns[0])<.01&&Math.abs(ch[1]-currentQ.coordAns[1])<.01;
+  return Math.abs(ch-currentQ.answer)<.01;
+}
+function isCorrectBtn(btn){
+  if(currentQ.coordAns){const m=btn.textContent.match(/\(([^,]+),\s*([^)]+)\)/);if(!m)return false;return Math.abs(parseFloat(m[1])-currentQ.coordAns[0])<.01&&Math.abs(parseFloat(m[2])-currentQ.coordAns[1])<.01;}
+  return Math.abs(parseFloat(btn.textContent)-currentQ.answer)<.01;
+}
+function handleChoice(btn,ch){
+  if(answered)return;answered=true;
+  const correct=isCorrect(ch);
+  const allBtns=document.querySelectorAll('.choice-btn');
+  if(correct){
+    btn.classList.add('correct');score+=10+streak*2;streak++;levelProgress++;
+    allBtns.forEach(b=>{if(b!==btn)b.classList.add('dimmed');});
+    dealDamage();
+    if(levelProgress>=8){levelProgress=0;level++;setTimeout(showLevelUp,400);}
+  } else {
+    btn.classList.add('wrong');streak=0;lives=Math.max(0,lives-1);
+    spawnDmg('MISS!','#ff2244');
+    document.getElementById('wzTaunt').textContent=pick(TAUNT_POOL);
+    allBtns.forEach(b=>{if(b!==btn)b.classList.add('dimmed');});
+    allBtns.forEach(b=>{if(isCorrectBtn(b)){b.classList.add('correct');b.classList.remove('dimmed');}});
+    if(lives<=0){setTimeout(showGameOver,600);return;}
+  }
+  updateStats();
+  document.getElementById('hintBox').innerHTML=currentQ.hint;
+  document.getElementById('resultRow').classList.add('show');
+}
+function updateStats(){
+  document.getElementById('scoreEl').textContent=score;
+  document.getElementById('levelEl').textContent=level;
+  document.getElementById('streakEl').textContent=streak;
+  const h=['','❤️','❤️❤️','❤️❤️❤️'];
+  document.getElementById('livesEl').textContent=h[Math.max(0,Math.min(3,lives))];
+  document.getElementById('spellFill').style.width=(levelProgress/8*100)+'%';
+}
+function showLevelUp(){
+  document.getElementById('ovLTitle').textContent=`RANK ${level}! ✨`;
+  document.getElementById('ovLSub').textContent=pick(['Your dilation mastery grows!','Spells flow more freely!','The wizards tremble!','Scale factor: mastered!']);
+  document.getElementById('ovLevelUp').classList.add('show');
+}
+function closeLevelUp(){document.getElementById('ovLevelUp').classList.remove('show');loadQuestion();}
+function showGameOver(){
+  document.getElementById('goScore').textContent=score+' mana';
+  document.getElementById('ovGameOver').classList.add('show');
+}
+function spawnParticles(n,baseColor){
+  const cols=[baseColor,'#ffd700','#ff66cc','#00cfff','#00ff88','#cc44ff','#ff8800'];
+  for(let i=0;i<n;i++){
+    const p=document.createElement('div');p.className='spell-particle';
+    const sz=4+Math.random()*10,angle=Math.random()*Math.PI*2,dist=80+Math.random()*200;
+    const banner=document.getElementById('wizardBanner').getBoundingClientRect();
+    p.style.cssText=`width:${sz}px;height:${sz}px;left:${banner.left+Math.random()*banner.width}px;top:${banner.top+Math.random()*banner.height}px;background:${cols[Math.floor(Math.random()*cols.length)]};--tx:${Math.cos(angle)*dist}px;--ty:${Math.sin(angle)*dist}px;box-shadow:0 0 ${sz*2}px ${baseColor};animation-duration:${.8+Math.random()*.8}s;animation-delay:${Math.random()*.3}s;`;
+    document.body.appendChild(p);p.addEventListener('animationend',()=>p.remove());
+  }
+}
+function spawnDmg(text,color){
+  const el=document.createElement('div');el.className='dmg-float';el.textContent=text;el.style.color=color;
+  const b=document.getElementById('wizardBanner').getBoundingClientRect();
+  el.style.left=(b.left+b.width/2-30)+'px';el.style.top=(b.top-10)+'px';
+  document.body.appendChild(el);el.addEventListener('animationend',()=>el.remove());
+}
+window.addEventListener('resize',()=>{if(currentQ&&currentQ.drawFn){const c=document.getElementById('spellCanvas');if(c.style.display!=='none'){const W=c.offsetWidth;c.width=W;currentQ.drawFn(c.getContext('2d'),W,220);}}});
+</script>
+</body>
+</html>
